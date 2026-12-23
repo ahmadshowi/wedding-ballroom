@@ -1,0 +1,7 @@
+{
+  "name": "undangan-ballroom-3d",
+  "private": true,
+  "description": "Konsep undangan 3D: Ballroom mewah (aset CC0 dari Poly Haven)",
+  "scripts": { "serve": "python3 -m http.server 4325 --bind 127.0.0.1", "hp": "python3 alat/server-hp.py" },
+  "dependencies": { "three": "0.160.0" }
+}

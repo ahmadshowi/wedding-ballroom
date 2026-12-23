@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wedding of Satria &amp; Nayla</title>
+<meta name="description" content="Undangan pernikahan Satria &amp; Nayla">
+<meta name="theme-color" content="#120d0a">
+<style>
+:root{--gold:#d8b46a;--gold2:#f1d9a0;--ivory:#f6efe3;--ink:#1b1410;--serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;--sans:"Avenir Next","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
+html,body{margin:0;background:#120d0a;color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html.static,html.static body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+html:not(.static) canvas{position:fixed;inset:0;width:100vw!important;height:100vh!important;z-index:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+.serif{font-family:var(--serif)}
+#loader,#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .9s ease,visibility .9s}
+#loader{background:#120d0a}
+#loader .mono{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--gold2);letter-spacing:2px}
+#loader .bar{width:150px;height:1px;background:rgba(216,180,106,.25);margin-top:22px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#loader small{margin-top:12px;font-size:10px;letter-spacing:4px;color:rgba(246,239,227,.5)}
+.hide{opacity:0;visibility:hidden;pointer-events:none}
+#cover{justify-content:flex-end;padding:0 28px 9vh;box-sizing:border-box;background:linear-gradient(to top,rgba(14,9,6,.92) 0%,rgba(14,9,6,.7) 38%,rgba(14,9,6,0) 70%)}
+.kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold2);opacity:.85}
+.names{font-family:var(--serif);font-weight:400;font-size:clamp(42px,12vw,64px);line-height:1.02;margin:10px 0 8px;color:#fff6e6;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.names em{font-style:italic;color:var(--gold2);font-size:.62em;display:block;margin:2px 0}
+.date{font-family:var(--serif);font-size:15px;letter-spacing:3px;color:var(--ivory);opacity:.9}
+.to{margin:26px 0 18px;font-size:12px;color:rgba(246,239,227,.7);line-height:1.7}
+.to b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:#fff;margin-top:2px}
+.btn{appearance:none;border:1px solid var(--gold);background:linear-gradient(180deg,#e2c17c,#b98d45);color:#2a1c0e;font:600 12px var(--sans);letter-spacing:2.5px;text-transform:uppercase;padding:13px 26px;border-radius:40px;cursor:pointer;box-shadow:0 8px 30px rgba(185,141,69,.35);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn.ghost{background:rgba(20,14,10,.35);color:var(--gold2);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+main{position:relative;z-index:1}
+html.static main,html.static #loader,html.static #cover,html.static #hint{display:none}
+section{min-height:150vh;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 14vh;box-sizing:border-box}
+section:first-child{min-height:170vh}
+.card{width:100%;max-width:420px;box-sizing:border-box;padding:30px 24px 28px;border-radius:22px;text-align:center;background:rgba(22,15,11,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(216,180,106,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.card.in{opacity:1;transform:none}
+.card h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:8px 0 14px;color:#fff3df}
+.card p{font-size:13.5px;line-height:1.75;color:rgba(246,239,227,.86);margin:0 0 12px}
+.orn{width:120px;height:14px;margin:4px auto 10px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent) center/100% 1px no-repeat;position:relative}
+.orn:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.quote{font-family:var(--serif);font-style:italic;font-size:15px!important;line-height:1.7!important}
+.src{font-size:11px!important;letter-spacing:2px;color:var(--gold2)!important}
+.person{margin:6px 0 4px}.person h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0;color:#fff3df}
+.person p{margin:4px 0 0;font-size:12.5px}
+.amp{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--gold2);margin:8px 0}
+.event{border-top:1px solid rgba(216,180,106,.25);padding:16px 0 6px}
+.event:first-of-type{border-top:0;padding-top:0}
+.event h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 6px;color:var(--gold2)}
+.event p{margin:0;font-size:13px}
+.count{display:flex;justify-content:center;gap:10px;margin:18px 0 18px}
+.count div{width:60px;padding:10px 0;border:1px solid rgba(216,180,106,.35);border-radius:12px;background:rgba(0,0,0,.2)}
+.count b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:#fff3df}
+.count span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(246,239,227,.6)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+form{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:6px}
+input,select,textarea{font:14px var(--sans);color:var(--ivory);background:rgba(0,0,0,.28);border:1px solid rgba(216,180,106,.3);border-radius:12px;padding:12px 14px;outline:none;width:100%;box-sizing:border-box}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{color:#222}
+textarea{min-height:80px;resize:vertical}
+#wishes{margin-top:18px;max-height:220px;overflow:auto;text-align:left;display:flex;flex-direction:column;gap:10px}
+.wish{padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(216,180,106,.15)}
+.wish b{font-size:13px;color:#fff3df}.wish i{font-style:normal;font-size:10px;letter-spacing:1px;color:var(--gold2);margin-left:6px}
+.wish p{margin:4px 0 0;font-size:13px}
+.empty{font-size:12px;color:rgba(246,239,227,.55);text-align:center}
+.bank{border:1px solid rgba(216,180,106,.35);border-radius:16px;padding:18px;margin:14px 0 4px;background:linear-gradient(135deg,rgba(216,180,106,.16),rgba(0,0,0,.2))}
+.bank small{font-size:10px;letter-spacing:3px;color:var(--gold2)}
+.bank b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:2px;margin:6px 0 2px;color:#fff3df}
+.bank span{font-size:12.5px;color:rgba(246,239,227,.75)}
+.sign{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--gold2);margin:10px 0 0}
+footer{position:relative;z-index:1;text-align:center;padding:0 0 30px;font-size:10px;letter-spacing:3px;color:rgba(246,239,227,.45)}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;font-size:10px;letter-spacing:4px;color:rgba(246,239,227,.75);transition:opacity .6s;text-align:center;pointer-events:none}
+#hint:after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:20;background:rgba(20,14,10,.9);border:1px solid var(--gold);color:var(--ivory);font-size:12px;padding:10px 18px;border-radius:30px;opacity:0;transition:.4s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="loader"><div class="mono">S&amp;N</div><div class="bar"><i></i></div><small>MEMUAT RUANGAN</small></div>
+<div id="cover" class="hide">
+  <div class="kicker">The Wedding of</div>
+  <h1 class="names"><span data-k="groomShort"></span><em>&amp;</em><span data-k="brideShort"></span></h1>
+  <div class="date" data-k="dateLong"></div>
+  <div class="to">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guest">Tamu Undangan</b></div>
+  <button class="btn" id="open">Buka Undangan</button>
+</div>
+<div id="hint" class="hide">GULIR</div>
+<main>
+  <section><div class="card">
+    <div class="kicker">Assalamu'alaikum Warahmatullahi Wabarakatuh</div><div class="orn"></div>
+    <p class="quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+    <p class="src">QS. AR-RUM : 21</p>
+  </div></section>
+  <section><div class="card">
+    <div class="kicker">Mempelai</div><div class="orn"></div>
+    <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+    <div class="person"><h3 data-k="groom"></h3><p data-k="groomParents"></p></div>
+    <div class="amp">&amp;</div>
+    <div class="person"><h3 data-k="bride"></h3><p data-k="brideParents"></p></div>
+  </div></section>
+  <section><div class="card">
+    <div class="kicker">Rangkaian Acara</div><div class="orn"></div>
+    <div class="event"><h3>Akad Nikah</h3><p data-k="dateLong"></p><p data-k="akadTime"></p></div>
+    <div class="event"><h3>Resepsi</h3><p data-k="dateLong"></p><p data-k="resepsiTime"></p></div>
+    <div class="event"><p><b data-k="venue"></b></p><p data-k="address"></p></div>
+    <div class="count" id="count"><div><b>0</b><span>Hari</span></div><div><b>0</b><span>Jam</span></div><div><b>0</b><span>Menit</span></div><div><b>0</b><span>Detik</span></div></div>
+    <div class="row"><a class="btn" id="maps" target="_blank" rel="noopener">Lihat Lokasi</a><button class="btn ghost" id="ics">Simpan Tanggal</button></div>
+  </div></section>
+  <section><div class="card">
+    <div class="kicker">Konfirmasi Kehadiran</div><div class="orn"></div>
+    <p>Mohon kesediaannya untuk mengisi konfirmasi kehadiran dan doa restu untuk kami.</p>
+    <form id="rsvp">
+      <input name="nama" placeholder="Nama" required maxlength="60">
+      <select name="hadir"><option>Hadir</option><option>Tidak hadir</option><option>Masih ragu</option></select>
+      <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select>
+      <textarea name="ucapan" placeholder="Tulis ucapan & doa" maxlength="400"></textarea>
+      <button class="btn" type="submit">Kirim via WhatsApp</button>
+    </form>
+    <div id="wishes"></div>
+  </div></section>
+  <section><div class="card">
+    <div class="kicker">Tanda Kasih</div><div class="orn"></div>
+    <p>Doa restu Anda adalah karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberikannya melalui:</p>
+    <div class="bank"><small data-k="bankName"></small><b data-k="bankNo"></b><span data-k="bankOwner"></span></div>
+    <button class="btn ghost" id="copy">Salin Nomor</button>
+  </div></section>
+  <section><div class="card">
+    <div class="kicker">Terima Kasih</div><div class="orn"></div>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p style="margin-top:18px">Kami yang berbahagia,</p>
+    <div class="sign"><span data-k="groomShort"></span> &amp; <span data-k="brideShort"></span></div>
+  </div></section>
+</main>
+<footer>END. YOUR CREATIVE</footer>
+<div id="toast"></div>
+<script type="module">
+// "Ballroom mewah": hotel ballroom reception. Real furniture, textures and light probe from Poly Haven (CC0), see aset/.
+// Web: scroll tour with invitation cards (edit DATA below). ?to=Nama+Tamu personalises the cover.
+// Still renders: ?shot=masuk | pelaminan | meja | kursi | atas
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const SHOT = new URLSearchParams(location.search).get('shot') || 'masuk', STATIC = new URLSearchParams(location.search).has('shot');
+if (STATIC) document.documentElement.className = 'static';
+const A = 'aset/', T = A + 'tekstur/';
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(STATIC ? devicePixelRatio : Math.min(devicePixelRatio, 1.5)); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .6;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1410);
+const camera = new THREE.PerspectiveCamera(58, W / H, .1, 300);
+const LM = new THREE.LoadingManager(), gltf = new GLTFLoader(LM), TL = new THREE.TextureLoader(LM);
+let seed = 11; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rnd = (a, b) => a + rand() * (b - a);
+const tex = (f, rx = 1, ry = rx, color = true) => { const t = TL.load(T + f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .6, ...o });
+const glowM = (c, i) => new THREE.MeshStandardMaterial({ color: 0, emissive: c, emissiveIntensity: i });
+function add(geo, m, x = 0, y = 0, z = 0, o = {}) { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = o.cast ?? false; me.receiveShadow = o.recv ?? true; if (o.rx) me.rotation.x = o.rx; if (o.ry) me.rotation.y = o.ry; if (o.rz) me.rotation.z = o.rz; (o.to || scene).add(me); return me; }
+const box = (w, h, d, m, x, y, z, o) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, o);
+
+new RGBELoader(LM).load(A + 'ballroom_1k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(h).texture; pm.dispose(); });
+scene.environmentIntensity = .3;
+
+/* ---------- palette ---------- */
+const gold = std(0xd8b06a, { metalness: 1, roughness: .28 });
+const goldSoft = std(0xc9a66b, { metalness: .85, roughness: .4 });
+const ivory = std(0xc9b597, { roughness: .8 });
+const cream = std(0x86705a, { roughness: .9, normalMap: tex('beige_wall_001_nor_gl_1k.jpg', 6, 3, false), normalScale: new THREE.Vector2(.4, .4) });
+const satin = new THREE.MeshPhysicalMaterial({ color: 0xc4a072, map: tex('crepe_satin_Diffuse_1k.jpg', 2, 4), normalMap: tex('crepe_satin_nor_gl_1k.jpg', 2, 4, false), roughnessMap: tex('crepe_satin_Rough_1k.jpg', 2, 4, false), roughness: .55, sheen: 1, sheenColor: 0xfff0d0, side: THREE.DoubleSide });
+
+/* ---------- hall ---------- */
+const HW = 26, HL = 44, HH = 9, Z0 = 20, STAGE = -17;
+// mirror under a glossy marble: real reflections of the chandeliers
+const refl = new Reflector(new THREE.PlaneGeometry(HW, HL), { textureWidth: Math.round(W * devicePixelRatio), textureHeight: Math.round(H * devicePixelRatio), color: 0x6a645d });
+refl.rotation.x = -Math.PI / 2; refl.position.set(0, -.002, Z0 - HL / 2); scene.add(refl);
+const marble = new THREE.MeshStandardMaterial({ color: 0xbcae9b, map: tex('marble_01_Diffuse_2k.jpg', 6, 10), normalMap: tex('marble_01_nor_gl_2k.jpg', 6, 10, false), roughnessMap: tex('marble_01_Rough_2k.jpg', 6, 10, false), roughness: .55, transparent: true, opacity: .8 });
+add(new THREE.PlaneGeometry(HW, HL), marble, 0, 0, Z0 - HL / 2, { rx: -Math.PI / 2 });
+// walls with wainscot panels, pilasters and satin drapes
+for (const s of [-1, 1]) {
+  const x = s * HW / 2;
+  box(.3, HH, HL, cream, x + s * .15, HH / 2, Z0 - HL / 2);
+  box(.12, .18, HL, gold, x - s * .02, 1.1, Z0 - HL / 2); box(.1, .25, HL, ivory, x - s * .02, .12, Z0 - HL / 2);
+  box(.4, .5, HL, ivory, x - s * .15, HH - .25, Z0 - HL / 2); box(.1, .1, HL, gold, x - s * .35, HH - .52, Z0 - HL / 2);
+  for (let z = Z0 - 2; z > Z0 - HL + 1; z -= 5) {
+    box(.35, HH - .6, .7, ivory, x - s * .17, (HH - .6) / 2, z); box(.4, .3, .8, gold, x - s * .2, HH - .75, z); box(.4, .25, .8, gold, x - s * .2, .13, z);
+    // tall window recess filled by gathered satin drapes
+    const zc = z - 2.5; if (zc < Z0 - HL + 2) continue;
+    for (const k of [-1, 1]) { const d = add(drape(1.4, HH - 1.6, 9, .09), satin, x - s * .2, (HH - 1.6) / 2 + .05, zc + k * .95, { ry: -s * Math.PI / 2, cast: false }); d.scale.x = .9; }
+    box(.05, HH - 2.2, 1.4, glowM(0xffd09a, .18), x - s * .02, (HH - 2.2) / 2 + .6, zc);   // backlit window glow
+    box(.2, .35, 3.4, gold, x - s * .25, HH - 1.45, zc);
+    // wall sconce + warm uplight on the pilaster
+    add(new THREE.SphereGeometry(.09, 12, 8), glowM(0xffd29a, 6), x - s * .45, 3.4, z);
+    const up = new THREE.SpotLight(0xffa850, 7, 8, .5, .8, 1.4); up.position.set(x - s * .6, .2, z); up.target.position.set(x, 6, z); scene.add(up, up.target);
+  }
+}
+box(HW, HH, .3, cream, 0, HH / 2, Z0 + .15); box(HW, HH, .3, cream, 0, HH / 2, Z0 - HL - .15);
+// coffered ceiling with warm cove light
+box(HW, .3, HL, ivory, 0, HH + .15, Z0 - HL / 2);
+for (let x = -HW / 2 + 2.6; x < HW / 2 - 1; x += 5.2) for (let z = Z0 - 2.6; z > Z0 - HL + 1; z -= 5.2) {
+  box(4.6, .02, 4.6, std(0x6c5645, { roughness: .9 }), x, HH - .02, z);
+  for (const [w, d, dx, dz] of [[4.8, .18, 0, 2.4], [4.8, .18, 0, -2.4], [.18, 4.8, 2.4, 0], [.18, 4.8, -2.4, 0]]) { box(w, .35, d, ivory, x + dx, HH - .18, z + dz); box(w, .04, d, gold, x + dx, HH - .37, z + dz); }
+  box(4.2, .02, .06, glowM(0xffb870, .3), x, HH - .05, z + 2.2); box(4.2, .02, .06, glowM(0xffb870, .3), x, HH - .05, z - 2.2);
+}
+
+/* ---------- helpers: drape, flowers ---------- */
+function drape(w, h, folds = 7, depth = .07) {
+  const g = new THREE.PlaneGeometry(w, h, 48, 24), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), t = (h / 2 - y) / h; p.setZ(i, Math.sin(x / w * Math.PI * folds) * depth * (.5 + t)); }
+  g.computeVertexNormals(); return g;
+}
+function bloomGeo() {
+  const parts = [];
+  for (let ring = 0; ring < 4; ring++) for (let k = 0; k < 4 + ring * 2; k++) {
+    const g = new THREE.SphereGeometry(1, 10, 6, -1.1, 2.2, 0, Math.PI * .5); const s = .35 + ring * .22;
+    g.scale(s * .62, s * .9, s * .5); g.rotateX(.25 + ring * .28); g.translate(0, 0, s * .32); g.rotateY(k / (4 + ring * 2) * Math.PI * 2 + ring * .7); parts.push(g);
+  }
+  const bud = new THREE.SphereGeometry(.22, 8, 6); bud.scale(1, 1.2, 1); parts.push(bud);
+  const m = mergeGeometries(parts.map(g => g.toNonIndexed())); m.rotateX(-Math.PI / 2); m.scale(.06, .06, .06); m.computeVertexNormals(); return m;
+}
+const BLOOM = bloomGeo(), LEAF = (() => { const g = new THREE.SphereGeometry(1, 12, 6); g.scale(.026, .005, .06); return g; })();
+const PAL = [0xfffaf4, 0xf7ebe2, 0xf0cfc8, 0xe3aaa6, 0xf2e3cc, 0xfffaf4, 0xd99594, 0xf6e2dc, 0xe9d2b0];
+const fSpots = [], lSpots = [];
+function cluster(x, y, z, n, rx, ry, rz, out = null) { for (let i = 0; i < n; i++) { fSpots.push([x + rnd(-rx, rx), y + rnd(-ry, ry), z + rnd(-rz, rz), out]); if (i % 3 === 0) lSpots.push([x + rnd(-rx * 1.2, rx * 1.2), y + rnd(-ry * 1.1, ry), z + rnd(-rz * 1.2, rz * 1.2)]); } }
+function plantFlowers() {
+  const fm = new THREE.InstancedMesh(BLOOM, std(0xffffff, { roughness: .75, side: THREE.DoubleSide }), fSpots.length), lm = new THREE.InstancedMesh(LEAF, std(0x6a8264, { roughness: .6 }), lSpots.length);
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  fSpots.forEach(([x, y, z, out, sc, col], i) => { o.position.set(x, y, z); if (out) { o.lookAt(x + out[0], y + out[1], z + out[2]); o.rotateX(Math.PI / 2 + rnd(-.5, .5)); o.rotateZ(rnd(-.5, .5)); } else o.rotation.set(rnd(-1, 1), rnd(0, 6.3), rnd(-1, 1)); o.scale.setScalar(sc ?? rnd(.8, 1.4)); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); fm.setColorAt(i, c.setHex(col ?? PAL[i % PAL.length])); });
+  lSpots.forEach((p, i) => { o.position.set(...p); o.rotation.set(rnd(-1.5, 1.5), rnd(0, 6.3), rnd(-1.5, 1.5)); o.scale.setScalar(rnd(.8, 1.4)); o.updateMatrix(); lm.setMatrixAt(i, o.matrix); });
+  fm.castShadow = true; scene.add(fm, lm);
+}
+
+/* ---------- chandeliers ---------- */
+const crystalM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: .6, thickness: .2, ior: 2.1, clearcoat: 1, envMapIntensity: 2.2, emissive: 0xffe6c0, emissiveIntensity: .07 });
+const CRY = new THREE.OctahedronGeometry(.035, 0); CRY.scale(1, 1.8, 1);
+const crystals = [], bulbs = [];
+function chandelier(x, y, z, s = 1) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g);
+  add(new THREE.CylinderGeometry(.02, .02, HH - y, 6), gold, 0, (HH - y) / 2 / s, 0, { to: g });
+  [[1.05, 0], [.75, .45], [.42, .85]].forEach(([r, h], tier) => {
+    add(new THREE.TorusGeometry(r, .025, 8, 64), gold, 0, h, 0, { rx: Math.PI / 2, to: g });
+    const n = 14 - tier * 3;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, px = Math.cos(a) * r, pz = Math.sin(a) * r;
+      bulbs.push(g.localToWorld(new THREE.Vector3(px, h + .12, pz).multiplyScalar(1)).clone()); // filled after matrix update below
+      for (let k = 0; k < 6 + (2 - tier) * 2; k++) crystals.push([g, px * (1 - k * .01), h - .06 - k * .085, pz * (1 - k * .01)]);
+      for (let k = 0; k < 3; k++) crystals.push([g, Math.cos(a + .2) * (r + .05), h - .03 - k * .06 - Math.sin(i) * .02, Math.sin(a + .2) * (r + .05)]);
+    }
+  });
+  for (let k = 0; k < 14; k++) crystals.push([g, 0, -.1 - k * .09, 0]);
+  g.updateMatrixWorld(true);
+  const l = new THREE.PointLight(0xffd6a0, 7 * s, 14, 1.6); l.position.set(x, y + .2, z); scene.add(l);
+  return g;
+}
+const chands = [];
+for (const cx of [-6.5, 6.5]) for (const cz of [12, 2, -8]) chands.push(chandelier(cx, 5.6, cz, 1));
+chands.push(chandelier(0, 5.2, 7, 1.25)); chands.push(chandelier(0, 5.2, -3, 1.25));
+function placeChandelierParts() {
+  const cm = new THREE.InstancedMesh(CRY, crystalM, crystals.length), o = new THREE.Object3D(), v = new THREE.Vector3();
+  crystals.forEach(([g, x, y, z], i) => { g.updateMatrixWorld(true); v.set(x, y, z); g.localToWorld(v); o.position.copy(v); o.rotation.set(0, i, 0); o.scale.setScalar(g.scale.x); o.updateMatrix(); cm.setMatrixAt(i, o.matrix); });
+  scene.add(cm);
+  const bm = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 10, 8), glowM(0xffd9a0, 2.4), chands.length * 33);
+  let k = 0; chands.forEach(g => { [[1.05, 0, 14], [.75, .45, 11], [.42, .85, 8]].forEach(([r, h, n]) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; v.set(Math.cos(a) * r, h + .1, Math.sin(a) * r); g.localToWorld(v); o.position.copy(v); o.rotation.set(0, 0, 0); o.scale.setScalar(g.scale.x); o.updateMatrix(); bm.setMatrixAt(k++, o.matrix); } }); });
+  bm.count = k; scene.add(bm);
+}
+
+/* ---------- aisle, flower stands ---------- */
+const aisleM = new THREE.MeshPhysicalMaterial({ color: 0xe6dccd, roughness: .42, clearcoat: .5, clearcoatRoughness: .25, sheen: .6, sheenColor: 0xffffff, normalMap: tex('crepe_satin_nor_gl_1k.jpg', 2, 20, false), normalScale: new THREE.Vector2(.12, .12) });
+{ const L = Z0 - STAGE - 3, zc = (Z0 + STAGE) / 2 + 1.5; box(2.2, .05, L, aisleM, 0, .025, zc); for (const s of [-1, 1]) { box(.05, .07, L, gold, s * 1.12, .035, zc); }
+  for (let z = STAGE + 3.3; z < 17.5; z += .42) for (const s of [-1, 1]) cluster(s * 1.32, .12, z, 6, .1, .06, .22);
+  for (let i = 0; i < 160; i++) fSpots.push([rnd(-1, 1), .06, rnd(STAGE + 3, 17), [rnd(-.2, .2), 1, rnd(-.2, .2)], rnd(.25, .45), PAL[i % 4]]); }
+const stands = [];
+for (let z = 15; z > STAGE + 4; z -= 3.6) for (const s of [-1, 1]) stands.push([s * 1.75, z]);
+
+/* ---------- guest tables (instanced) ---------- */
+function clothGeo() {
+  const prof = [[0, .765], [.9, .765], [.935, .758], [.955, .735], [.962, .7], [.975, .5], [1.0, .3], [1.04, .12], [1.08, .03], [1.11, .006], [1.12, 0]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(prof, 192), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (y > .73) continue; const t = Math.min(1, (.73 - y) / .73), a = Math.atan2(z, x);
+    const f = (Math.sin(a * 23) * .65 + Math.sin(a * 37 + 1.7) * .35) * .032 * t ** 1.4 + Math.max(0, Math.sin(a * 7 + .5)) * .02 * t ** 3, r = Math.hypot(x, z) + f; p.setXYZ(i, Math.cos(a) * r, y, Math.sin(a) * r); }
+  g.computeVertexNormals(); return g;
+}
+/* banquet chair in a white spandex cover. Built as stacked rings (lofted cross-sections), front = +z */
+const sgnPow = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p);
+// rings: [{y, w, d, cz, n, f(a,x,z) -> radial offset, bend}] ; returns indexed geometry, closed at the top with a cap point
+function loft(rings, N = 64, capTop = null, capBottom = false) {
+  const pos = [], idx = [];
+  rings.forEach(r => { for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), n = r.n ?? 4;
+    let x = r.w / 2 * sgnPow(c, 2 / n), z = r.d / 2 * sgnPow(s, 2 / n); const k = r.f ? r.f(a, x, z) : 0, L = Math.hypot(x, z) || 1; x += x / L * k; z += z / L * k;
+    pos.push(x, r.y + (r.dy ? r.dy(x, z) : 0), z + r.cz + (r.bend || 0) * (2 * x / r.w) ** 2); } });
+  for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N, c = a + N, d = b + N; idx.push(a, c, b, b, c, d); }
+  if (capTop) { const t = pos.length / 3, base = (rings.length - 1) * N; pos.push(...capTop); for (let i = 0; i < N; i++) idx.push(base + i, t, base + (i + 1) % N); }
+  if (capBottom) { const t = pos.length / 3, r = rings[0]; pos.push(0, r.y, r.cz); for (let i = 0; i < N; i++) idx.push(i, (i + 1) % N, t); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const SEAT = .47, BACK_TOP = 1.06;
+const backZ = y => -.215 - Math.max(0, y - SEAT) * .1 - Math.max(0, y - SEAT) ** 2 * .12;   // reclined, curving back
+function chairGeo() {
+  // skirt: floor-length, flared hem with soft folds, pinched under the cushion
+  const sk = [];
+  for (let j = 0; j <= 16; j++) { const y = j / 16 * (SEAT - .03), t = 1 - y / (SEAT - .03);
+    const w = .47 + .035 * t * t - (y > .36 ? .012 * Math.sin((y - .36) / .08 * Math.PI) : 0);
+    sk.push({ y, w, d: w + .01, cz: 0, n: 4.2, f: a => (Math.sin(a * 9 + 1.3) * .6 + Math.sin(a * 17 + .4) * .4) * .011 * t ** 1.6 + (j === 0 ? .006 : 0) }); }
+  // padded cushion: rounded edge, domed top
+  [[SEAT - .015, 1.0], [SEAT, .985], [SEAT + .012, .95], [SEAT + .02, .86], [SEAT + .026, .7], [SEAT + .03, .45], [SEAT + .032, .2]].forEach(([y, k]) => sk.push({ y, w: .475 * k, d: .485 * k, cz: 0, n: 4 }));
+  const skirt = loft(sk, 72, [0, SEAT + .033, 0], true);
+  // high back, slightly concave towards the sitter, arched top
+  const bk = [];
+  for (let j = 0; j <= 28; j++) { const y = SEAT - .12 + j / 28 * (BACK_TOP - SEAT + .12); const top = BACK_TOP - .13, u = y > top ? (y - top) / .13 : 0;
+    const k = u > 0 ? Math.pow(1 - Math.pow(u, 2.6), 1 / 2.6) : 1, w = (.43 + .025 * Math.min(1, Math.max(0, (y - SEAT) / .5))) * Math.max(k, .05);
+    bk.push({ y, w, d: .085 * (u > 0 ? .55 + .45 * k : 1), cz: backZ(y), n: 3.2, bend: .035 }); }
+  const back = loft(bk, 64, [0, BACK_TOP + .004, backZ(BACK_TOP) + .03]);
+  return mergeGeometries([skirt.toNonIndexed(), back.toNonIndexed()]);
+}
+// gold satin sash around the back with a bow and two tails at the rear
+function sashGeo() {
+  const Y0 = .63, Y1 = .72, parts = [];
+  const band = []; for (let j = 0; j <= 6; j++) { const y = Y0 + j / 6 * (Y1 - Y0), b = Math.sin(j / 6 * Math.PI);
+    band.push({ y, w: .462 + .006 * b, d: .1 + .008 * b, cz: backZ(y), n: 3.2, bend: .035 }); }
+  parts.push(loft(band, 64));
+  const yk = (Y0 + Y1) / 2, zk = backZ(yk) - .058;
+  const knot = new THREE.SphereGeometry(.03, 16, 12); knot.scale(.9, 1.3, .55); knot.translate(0, yk, zk - .006); parts.push(knot);
+  for (const s of [-1, 1]) {
+    // loop: a flat satin ribbon folded into a teardrop (curve in x-z, width along y), pinched at the knot
+    const NL = 40, NW = 6, lp = [], li = [];
+    for (let i = 0; i <= NL; i++) { const t = i / NL * Math.PI * 2, e = (1 - Math.cos(t)) / 2, x = s * .125 * e, z = -.085 * Math.sin(t) * e - .02 * e, wy = .028 + .022 * e, lift = .03 * e;
+      for (let j = 0; j <= NW; j++) { const v = j / NW * 2 - 1; lp.push(x, yk + lift * .6 + v * wy - s * x * .25, zk + z + v * v * .006 * e); } }
+    for (let i = 0; i < NL; i++) for (let j = 0; j < NW; j++) { const a = i * (NW + 1) + j, b = a + NW + 1; li.push(a, b, a + 1, a + 1, b, b + 1); }
+    const loop = new THREE.BufferGeometry(); loop.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); loop.setIndex(li); loop.computeVertexNormals(); parts.push(loop);
+    // tail: thin ribbon, hanging and splaying, with a gentle twist and a V-cut end
+    const tail = new THREE.PlaneGeometry(.06, .34, 2, 14), p = tail.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), t = (.17 - y) / .34; let yy = y; if (t > .97) yy += (Math.abs(x) / .03) * .02 - .01;
+      p.setXYZ(i, x * (1 + t * .25) + s * t * .07, yy, Math.sin(t * 3.4) * .012 + x * s * t * .35); }
+    tail.computeVertexNormals(); tail.translate(s * .012, yk - .2, zk - .004); parts.push(tail);
+  }
+  return mergeGeometries(parts.map(g => { if (g.attributes.uv) g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; }));
+}
+const tables = [];
+for (const s of [-1, 1]) for (const z of [13.5, 8, 2.5, -3, -8.5]) for (const xo of [4.2, 8.6]) tables.push([s * xo, z]);
+const clothM = new THREE.MeshPhysicalMaterial({ color: 0xded5c8, roughness: .8, sheen: .6, sheenColor: 0xffffff });
+const tm = new THREE.InstancedMesh(clothGeo(), clothM, tables.length), runner = new THREE.InstancedMesh(new THREE.CylinderGeometry(.4, .4, .008, 64), std(0xe8d2a8, { metalness: 1, roughness: .08 }), tables.length);
+const spandex = new THREE.MeshPhysicalMaterial({ color: 0xe4ddd2, roughness: .62, sheen: .8, sheenRoughness: .45, sheenColor: 0xffffff, normalMap: tex('crepe_satin_nor_gl_1k.jpg', 3, 3, false), normalScale: new THREE.Vector2(.15, .15) });
+const sashM = new THREE.MeshPhysicalMaterial({ color: 0xc99a4e, roughness: .32, metalness: .15, sheen: 1, sheenRoughness: .3, sheenColor: 0xffe2a8, clearcoat: .3, clearcoatRoughness: .4, side: THREE.DoubleSide });
+const NCH = 8, chM = new THREE.InstancedMesh(chairGeo(), spandex, tables.length * NCH), saM = new THREE.InstancedMesh(sashGeo(), sashM, tables.length * NCH);
+const chargerGeo = (() => { const g = new THREE.LatheGeometry([[0, 0], [.13, 0], [.155, .008], [.165, .014], [.168, .01], [.17, 0]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 48); g.computeVertexNormals(); return g; })();
+const plateGeo = (() => { const g = new THREE.LatheGeometry([[0, .014], [.08, .014], [.1, .018], [.125, .028], [.128, .026], [.1, .015], [.07, .012]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 48); g.computeVertexNormals(); return g; })();
+const napkinGeo = (() => { const n = new THREE.CylinderGeometry(.022, .022, .17, 16); n.rotateZ(Math.PI / 2); n.translate(0, .052, 0); return n.toNonIndexed(); })();
+const ringGeo = (() => { const r = new THREE.TorusGeometry(.026, .006, 8, 24); r.rotateY(Math.PI / 2); r.translate(0, .052, 0); r.deleteAttribute('uv'); return r.toNonIndexed(); })();
+const whitePlates = new THREE.InstancedMesh(plateGeo, new THREE.MeshPhysicalMaterial({ color: 0xf4efe8, roughness: .15, clearcoat: 1 }), tables.length * NCH);
+const napkins = new THREE.InstancedMesh(napkinGeo, std(0xd9c8ae, { roughness: .8 }), tables.length * NCH), rings = new THREE.InstancedMesh(ringGeo, gold, tables.length * NCH);
+const plates = new THREE.InstancedMesh(chargerGeo, gold, tables.length * NCH), glasses = new THREE.InstancedMesh(new THREE.CylinderGeometry(.03, .022, .16, 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transmission: 1, thickness: .05 }), tables.length * NCH);
+{ const o = new THREE.Object3D(); let k = 0;
+  tables.forEach(([x, z], i) => {
+    o.position.set(x, 0, z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); tm.setMatrixAt(i, o.matrix); o.position.y = .765; o.updateMatrix(); runner.setMatrixAt(i, o.matrix);
+    for (let c = 0; c < NCH; c++) { const a = c / NCH * Math.PI * 2 + .2, cx = x + Math.cos(a) * 1.35, cz = z + Math.sin(a) * 1.35;
+      o.position.set(cx, 0, cz); o.rotation.set(0, Math.atan2(x - cx, z - cz), 0); o.updateMatrix(); chM.setMatrixAt(k, o.matrix); saM.setMatrixAt(k, o.matrix);
+      o.position.set(x + Math.cos(a) * .7, .766, z + Math.sin(a) * .7); o.rotation.set(0, 0, 0); o.updateMatrix(); plates.setMatrixAt(k, o.matrix); whitePlates.setMatrixAt(k, o.matrix);
+      o.rotation.set(0, -a + Math.PI / 2 + .5, 0); o.updateMatrix(); napkins.setMatrixAt(k, o.matrix); rings.setMatrixAt(k, o.matrix); o.rotation.set(0, 0, 0);
+      o.position.set(x + Math.cos(a + .25) * .62, .85, z + Math.sin(a + .25) * .62); o.updateMatrix(); glasses.setMatrixAt(k, o.matrix); k++; }
+  });
+  [tm, chM, saM].forEach(m => { m.castShadow = true; m.receiveShadow = true; }); scene.add(tm, runner, chM, saM, plates, whitePlates, napkins, rings, glasses); }
+
+/* ---------- stage / pelaminan ---------- */
+const SW = 14, SD = 6;
+box(SW, .45, SD, std(0xcfbb9c, { roughness: .7 }), 0, .225, STAGE - 1, { cast: true });
+const stepM = new THREE.MeshPhysicalMaterial({ color: 0xd9ccb8, roughness: .3, clearcoat: .7, clearcoatRoughness: .2 });
+box(4.4, .22, 1, stepM, 0, .11, STAGE + 2.4); box(4.4, .03, .04, gold, 0, .22, STAGE + 2.9);
+box(SW, .05, .05, gold, 0, .45, STAGE + 2, {}); box(2.4, .02, 2.5, aisleM, 0, .46, STAGE + .7);
+{ const sk = new THREE.MeshPhysicalMaterial({ color: 0xe8dccb, roughness: .5, sheen: 1, sheenColor: 0xfff2dc, side: THREE.DoubleSide });
+  for (const [w, x] of [[(SW - 4.4) / 2, -(SW + 4.4) / 4], [(SW - 4.4) / 2, (SW + 4.4) / 4]]) add(drape(w, .44, Math.round(w * 11), .05), sk, x, .22, STAGE + 2.06);
+  add(drape(4.4, .23, 48, .045), sk, 0, .335, STAGE + 2.0);
+  for (let x = -SW / 2 + .3; x < SW / 2 - .2; x += .3) { if (Math.abs(x) < 1.35) continue; cluster(x, .55, STAGE + 1.85, 9, .16, .08, .14); } }
+// backdrop: arched panel, flower wall, gold frame, monogram
+const BZ = STAGE - 3.6, BW = 9, BH = 6.4;
+box(SW + 2, HH, .3, std(0x4d3a2e, { roughness: .9 }), 0, HH / 2, BZ - .4);
+{ // layered satin: pleated ivory curtain wall, champagne swags on top, tied-back side panels
+  const ivorySatin = satin.clone(); ivorySatin.color = new THREE.Color(0xe4d9c9); ivorySatin.map = null; ivorySatin.sheenColor = new THREE.Color(0xfff6e8);
+  const champSatin = satin.clone(); champSatin.color = new THREE.Color(0xc8ad8a); champSatin.map = null;
+  add(drape(BW + 3.2, HH - .1, 72, .06), ivorySatin, 0, (HH - .1) / 2 + .05, BZ - .06, { recv: false });
+  // swags: a fabric band sagging between two points, with horizontal gathers
+  const swag = (w, h, sag) => { const g = new THREE.PlaneGeometry(w, h, 64, 16), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), u = 2 * x / w, v = (y + h / 2) / h, sg = sag * (1 - u * u);
+      p.setXYZ(i, x, y - sg * (1.15 - v * .5), Math.sin(v * Math.PI * 5) * .045 * (1 - u * u * .7) + (1 - u * u) * .12); }
+    g.computeVertexNormals(); return g; };
+  for (const [x, w, k] of [[-3.3, 3.8, 0], [3.3, 3.8, 0], [0, 4.2, 1]]) add(swag(w, .7, .75), champSatin, x, HH - .6 - k * .15, BZ - .02 + k * .08);
+  const jabot = s => { const g = drape(.46, 1.7, 5, .05), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), t = (.85 - y) / 1.7, u = x / .46 + .5; p.setY(i, .85 - t * 1.7 * (.45 + .55 * (s > 0 ? u : 1 - u))); p.setX(i, x * (1 - t * .35)); } g.computeVertexNormals(); return g; };
+  for (const x of [-5.2, -1.6, 1.6, 5.2]) { add(jabot(x), champSatin, x, HH - 1.45, BZ + .14); add(new THREE.SphereGeometry(.07, 16, 12), gold, x, HH - .62, BZ + .2); }
+  // tie-back panels: full at the top, pinched by a gold tie, flaring and pooling at the floor
+  const tieBack = (w, h, s, yT) => { const g = new THREE.PlaneGeometry(w, h, 40, 60), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + h / 2, u = (x / w + .5);   // u: 0 = outer edge, 1 = inner edge (mirrored by s)
+      const k = y > yT ? .24 + .76 * ((y - yT) / (h - yT)) ** .8 : .24 + .5 * ((yT - y) / yT) ** 1.3, xo = -s * u * w * k;
+      const f = Math.sin(u * Math.PI * 9) * .06 * (1.4 - k) + (y < .1 ? .05 * Math.sin(u * 20) : 0);
+      p.setXYZ(i, xo, y - h / 2, f + (1 - k) * .1); }
+    g.computeVertexNormals(); return g; };
+  for (const s of [-1, 1]) { const x0 = s * (BW / 2 + .2);
+    add(tieBack(2.6, HH - .9, s, 2.1), ivorySatin, s * (BW / 2 + .5), (HH - .9) / 2, BZ + .3, { recv: false });
+    add(tieBack(2.0, HH - 1.1, s, 2.3), champSatin, s * (BW / 2 + .5), (HH - 1.1) / 2, BZ + .42, { recv: false });
+    add(new THREE.TorusGeometry(.12, .025, 10, 32), gold, s * (BW / 2 + .5 - .45), 2.25, BZ + .55, { rx: Math.PI / 2.3 });
+    add(new THREE.CylinderGeometry(.03, .07, .32, 16), gold, s * (BW / 2 + .5 - .45), 2.0, BZ + .6); }
+  // slim gold arch frame, free standing in front of the curtains
+  const R = 3.0, cy = 3.3, AW = .12;
+  const frame = new THREE.Shape(); frame.moveTo(-R - AW, 0); frame.lineTo(-R - AW, cy); frame.absarc(0, cy, R + AW, Math.PI, 0, true); frame.lineTo(R + AW, 0); frame.lineTo(R, 0); frame.lineTo(R, cy); frame.absarc(0, cy, R, 0, Math.PI, false); frame.lineTo(-R, 0);
+  add(new THREE.ExtrudeGeometry(frame, { depth: .1, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, curveSegments: 64 }), gold, 0, .45, BZ + .7, { cast: true });
+  // asymmetric florals: a big cascade over the top-left of the arch, a smaller mound at the bottom-right foot
+  const WALL = [0xfffaf4, 0xfbf1ea, 0xf6e6dd], BLUSH = [0xf0cfc8, 0xe8b8b2, 0xf4dcd5], DEEP = [0xd99594, 0xc98488], CHAMP = [0xeedcbf, 0xe4cda6];
+  const pick = a => a[Math.floor(rand() * a.length)], col = () => { const r = rand(); return r < .1 ? pick(DEEP) : r < .4 ? pick(BLUSH) : r < .5 ? pick(CHAMP) : pick(WALL); };
+  const archPt = t => t < 0 ? [-R - AW / 2, .45 + cy * (1 + t)] : t > 1 ? [R + AW / 2, .45 + cy * (2 - t)] : [-Math.cos(t * Math.PI) * (R + AW / 2), .45 + cy + Math.sin(t * Math.PI) * (R + AW / 2)];
+  const mass = (t0, t1, n, thick, big) => { for (let i = 0; i < n; i++) { const t = rnd(t0, t1), [ax, ay] = archPt(t), e = Math.sin((t - t0) / (t1 - t0) * Math.PI), th = thick * (.35 + .65 * e);
+      const ox = rnd(-th, th), oy = rnd(-th, th), oz = rnd(-th * .6, th * .8); fSpots.push([ax + ox, ay + oy, BZ + .75 + oz, [ox * 1.5, oy * 1.5, 1], rnd(1.4, big), col()]);
+      if (rand() < .35) lSpots.push([ax + ox * 1.3, ay + oy * 1.3, BZ + .75 + oz]); } };
+  mass(-.45, .42, 1300, .42, 2.8); mass(-.6, -.4, 160, .22, 2.2); mass(.3, .5, 140, .2, 2.0);
+  mass(1.55, 1.98, 700, .4, 2.7); mass(1.35, 1.55, 90, .2, 2.0);
+  // trailing strands hanging from the top-left mass
+  for (let k = 0; k < 9; k++) { const [ax, ay] = archPt(rnd(-.05, .38)), L = rnd(.6, 1.6); for (let j = 0; j < L / .07; j++) { const yy = ay - .2 - j * .07, sw = Math.sin(j * .5 + k) * .05;
+      if (rand() < .55) fSpots.push([ax + sw + rnd(-.04, .04), yy, BZ + .8 + rnd(-.05, .1), [0, -.2, 1], rnd(.5, .9) * (1 - j * .07 / L * .5), rand() < .5 ? pick(WALL) : pick(BLUSH)]); else lSpots.push([ax + sw, yy, BZ + .82]); } }
+  // smaller monogram on the curtain, above the sofa
+  const mono = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = 'italic 400px Didot, "Bodoni 72", Georgia, serif'; g.fillText('S', 330, 640); g.fillText('N', 700, 640);
+    g.font = '210px "Snell Roundhand", "Apple Chancery", Georgia, serif'; g.fillText('&', 515, 650);
+    g.lineWidth = 10; g.beginPath(); g.arc(512, 512, 470, 0, Math.PI * 2); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(512, 512, 446, 0, Math.PI * 2); g.stroke();
+    g.font = 'italic 44px Didot, Georgia, serif'; g.letterSpacing = '14px'; g.fillText('THE WEDDING OF', 520, 300);
+    const a = new THREE.CanvasTexture(c);
+    const b = document.createElement('canvas'); b.width = b.height = 1024; const bg = b.getContext('2d'); bg.filter = 'blur(5px)'; bg.drawImage(c, 0, 0); const bt = new THREE.CanvasTexture(b);
+    return [a, bt]; })();
+  const plaque = std(0x2b1d16, { roughness: .45, metalness: .1, normalMap: tex('crepe_satin_nor_gl_1k.jpg', 1.5, 1.5, false), normalScale: new THREE.Vector2(.25, .25) });
+  const MY = 3.75, MR = .78;
+  add(new THREE.CircleGeometry(MR, 96), plaque, 0, MY, BZ + .02); add(new THREE.TorusGeometry(MR + .025, .04, 16, 128), gold, 0, MY, BZ + .04);
+  const goldLeaf = new THREE.MeshStandardMaterial({ color: 0xf2c46a, metalness: 1, roughness: .2, alphaMap: mono[0], transparent: true, bumpMap: mono[1], bumpScale: 6, emissive: 0x6a4410, emissiveIntensity: .35, envMapIntensity: 1.6 });
+  add(new THREE.PlaneGeometry(MR * 2 / .93, MR * 2 / .93), goldLeaf, 0, MY, BZ + .055);
+  const glint = new THREE.SpotLight(0xffe0b0, 14, 10, .16, .5, 1.2); glint.position.set(1.5, 6.5, BZ + 6); glint.target.position.set(0, 3.75, BZ); scene.add(glint, glint.target);
+  const back = new THREE.SpotLight(0xffe2b8, 9, 14, .6, .7, 1.2); back.position.set(0, 7.5, STAGE + 6); back.target.position.set(0, 3, BZ); back.castShadow = true; back.shadow.mapSize.set(2048, 2048); scene.add(back, back.target);
+  for (const s of [-1, 1]) { const sp = new THREE.SpotLight(0xffd6a8, 7, 16, .35, .6, 1.2); sp.position.set(s * 6, 8.5, STAGE + 9); sp.target.position.set(s * .6, 1, STAGE); sp.castShadow = true; scene.add(sp, sp.target); }
+  // side drapes of the stage
+  for (const s of [-1, 1]) for (const k of [0, 1]) add(drape(2.2, HH - .3, 8, .12), satin, s * (BW / 2 + 1.4 + k * 1.1), (HH - .3) / 2, BZ - .1 + k * .25, { ry: s * .15, cast: false });
+  // flower towers on the stage + candles
+  for (const s of [-1, 1]) { const x = s * (BW / 2 + .2); add(new THREE.CylinderGeometry(.18, .26, 1.4, 24), gold, x, 1.15, STAGE - 1.2, { cast: true }); cluster(x, 2.35, STAGE - 1.2, 160, .45, .55, .45); cluster(x, 1.95, STAGE - 1.2, 40, .55, .25, .55); }
+  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const x = s * (1.6 + i * .55), h = .25 + (i % 3) * .2; add(new THREE.CylinderGeometry(.06, .06, h, 16), std(0xfff7ea, { roughness: .5 }), x, .45 + h / 2, STAGE + 1.35); add(new THREE.SphereGeometry(.018, 8, 6), glowM(0xffb85a, 4), x, .45 + h + .035, STAGE + 1.35); }
+}
+// light the room
+scene.add(new THREE.HemisphereLight(0xffeedd, 0x3a2a1c, .12));
+const fill = new THREE.DirectionalLight(0xffe6c8, .25); fill.position.set(3, 12, 10); fill.castShadow = true; fill.shadow.mapSize.set(STATIC ? 4096 : 2048, STATIC ? 4096 : 2048); Object.assign(fill.shadow.camera, { left: -16, right: 16, top: 24, bottom: -24, far: 60 }); fill.shadow.bias = -.0005; scene.add(fill);
+
+const votM = new THREE.MeshPhysicalMaterial({ color: 0xffe2b0, roughness: .1, transmission: .7, thickness: .03, emissive: 0xff9a40, emissiveIntensity: .25 });
+/* ---------- furniture from Poly Haven ---------- */
+const load = name => new Promise(r => gltf.load(`${A}${name}/${name}.gltf`, g => r(g.scene)));
+// restyle the leather sofa into ivory + gold without losing its carving detail
+function ivoryGold(mat) {
+  mat = mat.clone(); mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    { float l = dot(diffuseColor.rgb, vec3(.299,.587,.114)); float k = smoothstep(.02, .35, l); diffuseColor.rgb = mix(vec3(.62,.46,.22), vec3(.98,.95,.9), k); }`); };
+  mat.metalness = .25; mat.roughness = .55; return mat;
+}
+Promise.all(['sofa_03', 'ArmChair_01', 'ceramic_vase_02', 'brass_vase_01'].map(load)).then(([sofa, arm, vase, brass]) => {
+  const sh = o => o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  const so = sofa.clone(); so.traverse(m => { if (m.isMesh) m.material = ivoryGold(m.material); }); so.position.set(0, .45, STAGE - 1.6); so.scale.setScalar(1.05); sh(so); scene.add(so);
+  arm.traverse(m => { if (m.isMesh) m.material = ivoryGold(m.material); });
+  for (const s of [-1, 1]) for (const k of [1, 2]) { const a = arm.clone(); a.position.set(s * (1.9 + k * 1.0), .45, STAGE - 1.3); a.rotation.y = -s * .25; sh(a); scene.add(a); }
+  // centrepieces: tall brass vase with a flower ball on every table
+  tables.forEach(([x, z]) => { const b = brass.clone(); b.position.set(x, .77, z); b.scale.setScalar(1.25); sh(b); scene.add(b); cluster(x, .77 + .86 + .12, z, 70, .3, .2, .3); cluster(x, .77 + .86 - .05, z, 18, .38, .1, .38); for (let v = 0; v < 5; v++) { const va = v / 5 * Math.PI * 2 + .4, vx = x + Math.cos(va) * .3, vz = z + Math.sin(va) * .3; add(new THREE.CylinderGeometry(.03, .03, .07, 16), votM, vx, .81, vz); add(new THREE.SphereGeometry(.012, 8, 6), glowM(0xffa848, 4), vx, .83, vz); } });
+  // aisle flower stands: gold column, white vase, cascading blooms
+  stands.forEach(([x, z]) => { add(new THREE.CylinderGeometry(.07, .12, 1.1, 16), gold, x, .55, z, { cast: true }); add(new THREE.CylinderGeometry(.2, .2, .04, 24), gold, x, 1.12, z); const v = vase.clone(); v.position.set(x, 1.14, z); v.scale.setScalar(1.3); sh(v); scene.add(v); cluster(x, 1.6, z, 55, .26, .16, .26); cluster(x - Math.sign(x) * .05, 1.35, z, 20, .3, .2, .3); });
+  plantFlowers(); placeChandelierParts();
+  ready = true; maybeDraw();
+});
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .22, .35, 1.4); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+let ready = false, loaded = false;
+LM.onLoad = () => { loaded = true; maybeDraw(); };
+
+if (STATIC) {
+  const shots = {
+    masuk: { fov: 60, pos: [.3, 1.65, 18.5], look: [0, 2.4, STAGE] },
+    pelaminan: { fov: 52, pos: [-.6, 1.7, STAGE + 10], look: [0, 2.5, STAGE - 2] },
+    meja: { fov: 55, pos: [6.4, 1.35, 5.3], look: [0, 1.9, -14] },
+    kursi: { fov: 40, pos: [3.2, 1.25, 11.2], look: [4.0, .62, 9.2] },
+    atas: { fov: 55, pos: [-9, 7.2, 17], look: [0, 0, -6] },
+  }[SHOT];
+  camera.fov = shots.fov; camera.position.set(...shots.pos); camera.lookAt(...shots.look); camera.updateProjectionMatrix();
+}
+function maybeDraw() { if (!ready || !loaded) return; if (STATIC) { composer.render(); requestAnimationFrame(() => { composer.render(); requestAnimationFrame(() => { composer.render(); window.__done = true; }); }); } else startWeb(); }
+
+/* =====================================================================
+   WEB INVITATION: a scroll-driven camera tour with the invitation cards.
+   Edit DATA for each client. ?to=Nama+Tamu personalises the cover.
+   ===================================================================== */
+const DATA = {
+  groomShort: 'Satria', brideShort: 'Nayla',
+  groom: 'Satria Pratama, S.T.', groomParents: 'Putra pertama dari Bapak Hadi Pratama & Ibu Ratna Sari',
+  bride: 'Nayla Anindya, S.Ds.', brideParents: 'Putri kedua dari Bapak Arif Wibowo & Ibu Dewi Lestari',
+  dateLong: 'Sabtu, 11 September 2027', date: '2027-09-11T08:00:00+07:00', end: '2027-09-11T14:00:00+07:00',
+  akadTime: 'Pukul 08.00 – 10.00 WIB', resepsiTime: 'Pukul 11.00 – 14.00 WIB',
+  venue: 'Grand Ballroom', address: 'Hotel Contoh, Jl. Contoh No. 1, Jakarta',
+  wa: '6281200000000',   // WhatsApp number that receives RSVPs (country code, no +)
+  bankName: 'BANK CONTOH', bankNo: '1234 5678 90', bankOwner: 'a.n. Satria Pratama',
+};
+// camera stops, one per card (local look target sits low so the subject stays above the card)
+const KEYS = [
+  { pos: [0, 2.0, 18.8], look: [0, 1.6, STAGE], fov: 60 },          // pembuka: the hall from the doors
+  { pos: [0, 1.5, STAGE + 10.5], look: [0, .2, BZ], fov: 56 },       // mempelai: pelaminan and monogram
+  { pos: [6.4, 1.6, 5.3], look: [0, 1.0, -14], fov: 58 },            // acara: between the tables
+  { pos: [-6.4, 1.9, 17.5], look: [-5.6, .4, 5], fov: 54 },          // rsvp: down the guests' tables
+  { pos: [1.1, 1.5, 4], look: [-1.75, .9, -5], fov: 54 },            // amplop: along the aisle stands
+  { pos: [-9, 7.6, 17.5], look: [0, -1.2, -6], fov: 56 },            // penutup: the whole room
+];
+const COVER = { pos: [.3, 1.65, 18.5], look: [0, 1.8, STAGE], fov: 58 };
+
+function startWeb() {
+  if (startWeb.on) return; startWeb.on = true;
+  const $ = s => document.querySelector(s);
+  document.querySelectorAll('[data-k]').forEach(e => e.textContent = DATA[e.dataset.k] ?? '');
+  const guest = new URLSearchParams(location.search).get('to'); if (guest) { $('#guest').textContent = guest.slice(0, 60); $('#rsvp [name=nama]').value = guest.slice(0, 60); }
+  $('#maps').href = 'https://maps.google.com/?q=' + encodeURIComponent(DATA.venue + ' ' + DATA.address);
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+  $('#copy').onclick = () => { navigator.clipboard?.writeText(DATA.bankNo.replace(/\s/g, '')).then(() => toast('Nomor rekening disalin'), () => toast(DATA.bankNo)); };
+  $('#ics').onclick = () => { const f = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//END Your Creative//Undangan//ID', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@undangan', 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(DATA.date), 'DTEND:' + f(DATA.end), `SUMMARY:Pernikahan ${DATA.groomShort} & ${DATA.brideShort}`, `LOCATION:${DATA.venue}, ${DATA.address}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'undangan.ics'; a.click(); };
+  // countdown
+  const tick = () => { let s = Math.max(0, (new Date(DATA.date) - Date.now()) / 1000) | 0; const v = [s / 86400 | 0, s / 3600 % 24 | 0, s / 60 % 60 | 0, s % 60]; $('#count').querySelectorAll('b').forEach((b, i) => b.textContent = String(v[i]).padStart(2, '0')); };
+  tick(); setInterval(tick, 1000);
+  // RSVP + wishes: kept in this browser only (localStorage). Swap save()/list() for a real backend per client.
+  const KEY = 'ucapan-' + DATA.groomShort + DATA.brideShort, list = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const show = () => { const w = $('#wishes'); w.replaceChildren(); const l = list(); if (!l.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Belum ada ucapan. Jadilah yang pertama.'; w.append(p); return; }
+    l.slice().reverse().forEach(x => { const d = document.createElement('div'); d.className = 'wish'; const b = document.createElement('b'); b.textContent = x.nama; const i = document.createElement('i'); i.textContent = x.hadir.toUpperCase(); const p = document.createElement('p'); p.textContent = x.ucapan; d.append(b, i, p); w.append(d); }); };
+  show();
+  $('#rsvp').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), x = Object.fromEntries(f); x.nama = x.nama.trim(); if (!x.nama) return; const l = list(); l.push({ ...x, t: Date.now() }); localStorage.setItem(KEY, JSON.stringify(l)); e.target.ucapan.value = ''; show();
+    const msg = `Konfirmasi kehadiran ${DATA.groomShort} & ${DATA.brideShort}\nNama: ${x.nama}\nKehadiran: ${x.hadir}\nJumlah: ${x.jumlah} orang` + (x.ucapan ? `\nUcapan: ${x.ucapan}` : '');
+    if (DATA.wa) open('https://wa.me/' + DATA.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); toast('Terima kasih! Lanjutkan kirim di WhatsApp'); };
+  // reveal cards as they come in
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .25 });
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+  // ---- camera tour ----
+  const cards = [...document.querySelectorAll('.card')];
+  let anchors = [];
+  const measure = () => { anchors = cards.map(c => { const r = c.getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight * .62; }); };
+  const V = a => new THREE.Vector3(...a);
+  const keys = KEYS.map(k => ({ pos: V(k.pos), look: V(k.look), fov: k.fov }));
+  const ease = t => t * t * (3 - 2 * t);
+  const target = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 60 };
+  function tourAt(y) {
+    let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1]) i++;
+    const t = ease(THREE.MathUtils.clamp((y - anchors[i]) / (anchors[i + 1] - anchors[i]), 0, 1)), a = keys[i], b = keys[i + 1];
+    target.pos.lerpVectors(a.pos, b.pos, t); target.look.lerpVectors(a.look, b.look, t); target.fov = a.fov + (b.fov - a.fov) * t;
+    target.pos.y += Math.sin(t * Math.PI) * Math.min(2.2, a.pos.distanceTo(b.pos) * .12);   // lift over the tables between stops
+  }
+  const cur = { pos: V(COVER.pos), look: V(COVER.look), fov: COVER.fov };
+  let opened = false, last = performance.now(), dirty = true;
+  const coverAt = t => { target.pos.set(COVER.pos[0] + Math.sin(t * .00012) * .9, COVER.pos[1] + Math.sin(t * .0002) * .08, COVER.pos[2] - (1 - Math.cos(t * .00009)) * 1.2); target.look.set(...COVER.look); target.fov = COVER.fov; };
+
+  // quality: start moderate, step down if the device struggles
+  const isPhone = matchMedia('(pointer:coarse)').matches; let pr = Math.min(devicePixelRatio, isPhone ? 1.5 : 1.75), slow = 0, level = 0;
+  const resize = () => { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); composer.setPixelRatio(pr); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    refl.getRenderTarget().setSize(Math.round(w * pr * .6), Math.round(h * pr * .6)); measure(); dirty = true; };
+  addEventListener('resize', resize); resize();
+  const degrade = () => { level++; if (level === 1) { pr = Math.max(1, pr - .4); resize(); } else if (level === 2) { refl.visible = false; scene.traverse(m => { if (m.material && m.material.opacity === .8 && m.material.transparent && m.material.map) { m.material.transparent = false; m.material.opacity = 1; m.material.needsUpdate = true; } }); } else if (level === 3) { bloom.enabled = false; } };
+
+  // static scene: draw shadows once
+  renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (!opened) coverAt(now); else tourAt(scrollY);
+    const k = 1 - Math.exp(-dt * (opened ? 3.2 : 1.5));
+    const d = cur.pos.distanceTo(target.pos) + cur.look.distanceTo(target.look) + Math.abs(cur.fov - target.fov) * .02;
+    if (d < 5e-4 && !dirty) return;
+    cur.pos.lerp(target.pos, k); cur.look.lerp(target.look, k); cur.fov += (target.fov - cur.fov) * k;
+    camera.position.copy(cur.pos); camera.lookAt(cur.look); if (Math.abs(camera.fov - cur.fov) > 1e-3) { camera.fov = cur.fov; camera.updateProjectionMatrix(); }
+    composer.render(); dirty = false;
+    // frame-time watchdog (only while the camera is actually moving)
+    if (dt > .055 && level < 3) { if (++slow > 40) { slow = 0; degrade(); } } else slow = Math.max(0, slow - 1);
+  }
+  requestAnimationFrame(t => { last = t; frame(t); });
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('#loader').classList.add('hide'); $('#cover').classList.remove('hide'); window.__done = true; }));
+  window.__tour = { settled: () => cur.pos.distanceTo(target.pos) < .01 && cur.look.distanceTo(target.look) < .01 };
+  $('#open').onclick = () => { opened = true; document.documentElement.classList.remove('locked'); $('#cover').classList.add('hide'); $('#hint').classList.remove('hide'); scrollTo(0, 0); measure(); dirty = true; };
+  addEventListener('scroll', () => { dirty = true; if (scrollY > 60) $('#hint').classList.add('hide'); }, { passive: true });
+  addEventListener('load', measure);
+}
+LM.onProgress = (u, a, b) => { const i = document.querySelector('#loader .bar i'); if (i) i.style.width = (a / b * 100) + '%'; };
+</script>
+</body>
+</html>
