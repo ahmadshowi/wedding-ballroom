@@ -326,7 +326,7 @@ const fill = new THREE.DirectionalLight(0xffe6c8, .25); fill.position.set(3, 12,
 const votM = new THREE.MeshPhysicalMaterial({ color: 0xffe2b0, roughness: .1, transmission: .7, thickness: .03, emissive: 0xff9a40, emissiveIntensity: .25 });
 /* ---------- guest areas with the couple's photos (welcome board, photo gallery, portrait, guest book) ---------- */
 const QP = new URLSearchParams(location.search);
-const NAMES = [QP.get('a') || 'Sekar', QP.get('b') || 'Nalendra'], WDATE = QP.get('d') || '12 . 06 . 2027';
+const NAMES = [QP.get('a') || 'Salma', QP.get('b') || 'Nadhir'], WDATE = QP.get('d') || '12 . 06 . 2027';
 const FOTO = 'foto/';
 // load a photo through the loading manager and cover-fit it into a w x h window (keeps the upper part, where the faces are)
 function photoTex(file, w, h, bias = .7) { let t; const fit = i => {   // the live room uses the small copies made by alat/ringankan-foto.py, or the original if there is none
@@ -631,7 +631,7 @@ const VIA = {   // detours so the camera never cuts through tables or flower sta
   'cake>bukutamu': [[6.4, 1.9, 10.5], [6.5, 1.8, 16.2], [5.0, 1.7, 19.2]],
 };
 const tour = (() => { const V = a => new THREE.Vector3(...a), frames = [], stops = [];
-  const ease = u => u * u * u * (u * (u * 6 - 15) + 10);
+  const ease = u => u * u * (3 - 2 * u);
   for (let s = 0; s < STOPS.length - 1; s++) { const A = SHOTS[STOPS[s]], B = SHOTS[STOPS[s + 1]], pts = [V(A.pos), ...(VIA[STOPS[s] + '>' + STOPS[s + 1]] || []).map(V), V(B.pos)];
     const leg = pts.length > 2 ? new THREE.CatmullRomCurve3(pts, false, 'centripetal') : new THREE.LineCurve3(pts[0], pts[1]), n = Math.max(20, Math.round(leg.getLength() * 2.3));
     stops.push(frames.length);
@@ -867,7 +867,7 @@ async function startLive() {
     const hg = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1)); hg.setAttribute('h', new THREE.InstancedBufferAttribute(new Float32Array(hp), 4)); hg.instanceCount = hp.length / 4;
     const halo = new THREE.Mesh(hg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'attribute vec4 h; varying vec2 v; void main(){ v = uv - .5; vec4 p = viewMatrix * vec4(h.xyz, 1.); p.xy += position.xy * h.w; p.z += .06; gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec2 v; void main(){ float d = max(0., 1. - length(v) * 2.); gl_FragColor = vec4(1., .74, .42, d * d * d * .42); }' })); halo.frustumCulled = false; scene.add(halo); }
   // camera along the tour, plus a slow breathing drift so it is never frozen
-  const cur = { f: 0 }, P = new THREE.Vector3(), L = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
+  const cur = { f: 0, v: 0 }, P = new THREE.Vector3(), L = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
   function frameAt(f) { const i = Math.max(0, Math.min(tour.frames.length - 1, Math.floor(f))), j = Math.min(tour.frames.length - 1, i + 1), t = f - i, A = tour.frames[i], B = tour.frames[j];
     P.lerpVectors(A.pos, B.pos, t); L.lerpVectors(A.look, B.look, t); return A.fov + (B.fov - A.fov) * t; }
   // visit every stop once behind the loader, so nothing compiles or uploads while the guest scrolls
@@ -888,9 +888,10 @@ async function startLive() {
   const steps = PHONE ? [1.6, 1.4, 1.25] : lite ? [1.6, 1.35, 1.15, 1] : [2, 1.5, 1.25, 1, 1], pxr = devicePixelRatio; let calm = 0, test = null, lock = 0;
   const setLevel = l => { level = l; pr = Math.min(pxr, steps[l]); dustU.uPR.value = pr; if (!lite) { bloomPass.enabled = l < 4; if (l >= 3 && refl.visible) { refl.visible = false; marble.transparent = false; marble.opacity = 1; marble.needsUpdate = true; } } resize(); };
   setLevel(0);
+  const petO = new THREE.Object3D();
   function loop(now) {
     requestAnimationFrame(loop); const dt = Math.min(.1, (now - last) / 1000); last = now; if (!live.active) return;
-    const T = (now - t0) / 1000; cur.f += (live.target - cur.f) * (1 - Math.exp(-dt * (lite ? 9 : 6))); if (Math.abs(live.target - cur.f) < .002) cur.f = live.target;
+    const T = (now - t0) / 1000; { const w = PHONE ? 11 : 13, x = cur.f - live.target, q = (cur.v + w * x) * dt, k = Math.exp(-w * dt); cur.f = live.target + (x + q) * k; cur.v = (cur.v - w * q) * k; if (Math.abs(x) + Math.abs(cur.v) < .004) { cur.f = live.target; cur.v = 0; } }
     // guide butterfly a few steps ahead on the route
     const af = frameAt(Math.min(cur.f + 5, tour.frames.length - 1)); dir.subVectors(L, P).setLength(2.9); ahead.copy(P).add(dir); const go = Math.min(1, Math.abs(live.target - cur.f) * .4); ahead.x += -dir.z / 2.9 * (.62 - .35 * go); ahead.z += dir.x / 2.9 * (.62 - .35 * go); ahead.y += .72 - .45 * go;   // it waits at the upper right of the view, and leads while moving
     let fov = frameAt(cur.f);
@@ -900,7 +901,7 @@ async function startLive() {
     if ((drag.hold -= dt) < 0) { drag.x *= Math.exp(-dt * 1.5); drag.y *= Math.exp(-dt * 1.5); } drag.x = Math.max(-1, Math.min(1, drag.x)); drag.y = Math.max(-.35, Math.min(.35, drag.y)); drag.yaw += (drag.x - drag.yaw) * (1 - Math.exp(-dt * 7)); drag.pitch += (drag.y - drag.pitch) * (1 - Math.exp(-dt * 7));
     if (Math.abs(drag.yaw) + Math.abs(drag.pitch) > .001) { dir.subVectors(L, P).applyAxisAngle(UP, drag.yaw); dir.y += drag.pitch * dir.length(); L.copy(P).add(dir); }
     setView(P, L, fov); spots.update(T, dt, cur.f, live.music, ahead); renderer.toneMappingExposure = .6 * (1 + spots.flash * 1.5);
-    const o = new THREE.Object3D();
+    const o = petO;
     PD.forEach((p, i) => { p.y -= p.s * dt; p.x += Math.sin(T * p.k + p.ph) * .18 * dt; p.z += Math.cos(T * p.k * .8 + p.ph) * .12 * dt; if (p.y < .02) { p.y = rnd(5, 6.5); p.x = rnd(-7, 7); p.z = rnd(STAGE - 1, 19.5); }
       o.position.set(p.x, p.y, p.z); o.rotation.set(T * p.r + p.ph, T * .7 + p.ph, Math.sin(T * p.k + p.ph) * 1.2); o.updateMatrix(); pet.setMatrixAt(i, o.matrix); });
     pet.instanceMatrix.needsUpdate = true; dustU.uT.value = T;
@@ -909,8 +910,9 @@ async function startLive() {
     renderer.info.reset(); const j0 = performance.now(); updateLOD(); draw(); st.js += (performance.now() - j0 - st.js) * .1; st.calls = renderer.info.render.calls; st.tris = renderer.info.render.triangles; ema += (dt * 1000 - ema) * .05;
     if (dt > .024) { slow += dt > .034 ? 2 : 1; calm = 0; } else { slow = Math.max(0, slow - 1); calm++; }
     // a step down must actually help (a phone in low-power mode is capped at 30 fps whatever we do): otherwise give the sharpness back
-    if (test && (test.t -= dt) < 0) { if (ema > test.ema * .88) { setLevel(test.from); lock = 25; } test = null; slow = 0; }
-    if ((lock -= dt) < 0 && !test && slow > (lite ? 30 : 60) && level < steps.length - 1) { slow = 0; test = { from: level, ema, t: 2 }; setLevel(level + 1); drops++; } else if (calm > 600 && level > 0 && drops < 4) { calm = 0; setLevel(level - 1); }
+    const still = Math.abs(cur.v) < .3 && intro.t >= 1;
+    if (test && (test.t -= dt) < 0 && still) { if (ema > test.ema * .88) { setLevel(test.from); lock = 25; } test = null; slow = 0; }
+    if ((lock -= dt) < 0 && !test && still && slow > (lite ? 30 : 60) && level < steps.length - 1) { slow = 0; test = { from: level, ema, t: 2 }; setLevel(level + 1); drops++; } else if (!lite && calm > 600 && level > 0 && drops < 4) { calm = 0; setLevel(level - 1); }
   }
   requestAnimationFrame(t => { last = t0 = t; loop(t); });
   window.__done = true;
